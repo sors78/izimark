@@ -53,8 +53,8 @@ function escapeHtml(value) {
 
 function formatInline(value) {
   return escapeHtml(value)
-    .replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>")
-    .replace(/\\*(.+?)\\*/g, "<em>$1</em>");
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
 
 function renderLesson(lesson) {
