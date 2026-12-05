@@ -70,6 +70,27 @@ function renderLesson(lesson) {
     `<li>${formatInline(item)}</li>`
   ).join("");
 
+  const assignment = lesson.assignment && (lesson.assignment.text || lesson.assignment.criteria)
+    ? `
+        <section class="lesson-block lesson-assignment">
+          <h4>Практическое задание</h4>
+          <p>${formatInline(lesson.assignment.text)}</p>
+          ${lesson.assignment.criteria ? `<h5>Критерии</h5><p>${formatInline(lesson.assignment.criteria)}</p>` : ""}
+        </section>
+      `
+    : "";
+
+  const extraSections = (lesson.extraSections || []).map((section) => `
+    <section class="lesson-block">
+      <h4>${formatInline(section.title)}</h4>
+      <p>${formatInline(section.text)}</p>
+    </section>
+  `).join("");
+
+  const references = (lesson.references || []).map((reference) => `
+    <li><a href="${escapeHtml(reference.url)}" target="_blank" rel="noopener noreferrer">${formatInline(reference.label)}</a></li>
+  `).join("");
+
   return `
     <article class="lesson-card" id="${escapeHtml(lesson.id)}">
       <header class="lesson-card-header">
@@ -105,12 +126,9 @@ function renderLesson(lesson) {
           <h4>Метрики/KPI</h4>
           <ul>${renderTextList(lesson.metrics)}</ul>
         </section>
-        <section class="lesson-block lesson-assignment">
-          <h4>Практическое задание</h4>
-          <p>${formatInline(lesson.assignment.text)}</p>
-          <h5>Критерии</h5>
-          <p>${formatInline(lesson.assignment.criteria)}</p>
-        </section>
+        ${assignment}
+        ${extraSections}
+        ${references ? `<section class="lesson-block"><h4>Ссылки</h4><ul>${references}</ul></section>` : ""}
       </div>
     </article>
   `;
