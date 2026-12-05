@@ -345,3 +345,14 @@ h1, h2, p { margin-top: 0; }
   .progress-actions { align-items: flex-start; flex-direction: column; }
   .reset-progress-button { align-self: flex-start; }
 }
+
+
+/* Установка PWA */
+.install-help { margin-top:  12px; max-width: 470px; color: #536044; }
+.install-help summary { display: inline-flex; align-items: center; gap: 7px; color: #647a3d; font-size: 10px; font-weight: 750; cursor: pointer; }
+.install-help summary:hover { color: #354128; }
+.install-help-content { display: grid; gap: 7px; margin-top: 9px; padding: 12px 14px; border: 1px solid rgba(89,105,66,.17); border-radius: 11px; background: rgba(255,255,255,.62); }
+.install-help-content p { margin: 0; color: #68735d; font-size: 10px; line-height: 1.55; }
+.install-help-content strong { color: #3d4931; }
+.install-help-content .install-help-note { padding-top: 7px; border-top: 1px solid rgba(89,105,66,.15); color: #7a846e; }
+@media (max-width: 760px) { .install-help-content { max-width: 100%; } }

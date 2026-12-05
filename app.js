@@ -392,3 +392,16 @@ termPopoverClose?.addEventListener("click", () => { termPopover.hidden = true; }
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && termPopover && !termPopover.hidden) termPopover.hidden = true; });
 showLesson(1,false);
 renderProgress();
+
+// Регистрация PWA Service Worker только на HTTP(S).
+function registerIzimarkServiceWorker() {
+  if (!("serviceWorker" in navigator) || !/^https?:$/.test(window.location.protocol)) return;
+  navigator.serviceWorker.register("./service-worker.js", { scope: "./" }).catch(() => {
+    document.documentElement.dataset.pwa = "unavailable";
+  });
+}
+if (document.readyState === "complete") {
+  registerIzimarkServiceWorker();
+} else {
+  window.addEventListener("load", registerIzimarkServiceWorker, { once: true });
+}
