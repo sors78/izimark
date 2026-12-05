@@ -45,6 +45,58 @@ if (typeof desktopLayout.addEventListener === "function") {
 const lessonList = document.querySelector("#lesson-list");
 const lessons = Array.isArray(window.IZIMARK_LESSONS) ? window.IZIMARK_LESSONS : [];
 
+const PROGRESS_STORAGE_KEY = "marketing-study-progress-v1";
+const COURSE_LESSON_COUNT = 16;
+let completedLessons = new Set();
+let progressStorageAvailable = true;
+let progressStorageNotice = "";
+
+function loadProgress() {
+  try {
+    const raw = window.localStorage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return;
+    let saved;
+    try {
+      saved = JSON.parse(raw);
+    } catch {
+      progressStorageNotice = "Сохранённые отметки были повреждены. Начат новый прогресс.";
+      try { window.localStorage.removeItem(PROGRESS_STORAGE_KEY); } catch { progressStorageAvailable = false; }
+      return;
+    }
+    if (!saved || typeof saved !== "object" || Array.isArray(saved) || !Array.isArray(saved.completed)) {
+      progressStorageNotice = "Формат сохранённых отметок некорректен. Начат новый прогресс.";
+      try { window.localStorage.removeItem(PROGRESS_STORAGE_KEY); } catch { progressStorageAvailable = false; }
+      return;
+    }
+    const validNumbers = new Set(lessons.map((lesson) => Number(lesson.number)));
+    completedLessons = new Set(saved.completed.filter((number) =>
+      Number.isInteger(number) && validNumbers.has(number)
+    ));
+  } catch {
+    progressStorageAvailable = false;
+    progressStorageNotice = "Локальное хранилище недоступно. Отметки работают до закрытия страницы.";
+  }
+}
+
+function saveProgress() {
+  if (!progressStorageAvailable) return false;
+  try {
+    window.localStorage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify({
+      version: 1,
+      completed: [...completedLessons].sort((a, b) => a - b)
+    }));
+    progressStorageNotice = "";
+    return true;
+  } catch {
+    progressStorageAvailable = false;
+    progressStorageNotice = "Не удалось сохранить прогресс. Материалы доступны, но отметки не сохраняются.";
+    return false;
+  }
+}
+
+loadProgress();
+
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -95,6 +147,9 @@ function renderLesson(lesson) {
       <header class="lesson-card-header">
         <span class="lesson-number">ТЕМА ${String(lesson.number).padStart(2, "0")}</span>
         <h3>${formatInline(lesson.title)}</h3>
+        <button class="lesson-completion-button${completedLessons.has(Number(lesson.number)) ? " is-completed" : ""}" type="button" data-toggle-completion="${Number(lesson.number)}" aria-pressed="${completedLessons.has(Number(lesson.number))}">
+          ${completedLessons.has(Number(lesson.number)) ? "Отметить как непройденную" : "Отметить тему пройденной"}
+        </button>
       </header>
       <div class="lesson-card-body">
         <section class="lesson-block">
@@ -198,7 +253,13 @@ function showTerm(index) {
   termPopoverDefinitions.innerHTML = entry.definitions.map((item) => '<div class="term-definition"><p>' + escapeHtml(item.definition) + '</p><button type="button" class="term-source-link" data-open-lesson="' + item.lessonNumber + '">Урок ' + String(item.lessonNumber).padStart(2,"0") + ' · ' + escapeHtml(item.lessonTitle) + "</button></div>").join("");
   termPopover.hidden = false;
 }
-function lessonButton(lesson) { return '<button type="button" class="topic-link" data-open-lesson="' + lesson.number + '"><span class="topic-link-number">' + String(lesson.number).padStart(2,"0") + '</span><span class="topic-link-title">' + escapeHtml(lesson.title) + "</span></button>"; }
+function lessonButton(lesson) {
+  const done = completedLessons.has(Number(lesson.number));
+  return '<button type="button" class="topic-link' + (done ? ' is-completed' : '') + '" data-open-lesson="' + lesson.number + '" aria-label="Тема ' + lesson.number + ': ' + escapeHtml(lesson.title) + (done ? ', пройдена' : ', не пройдена') + '">' +
+    '<span class="topic-link-number">' + String(lesson.number).padStart(2,"0") + '</span>' +
+    '<span class="topic-link-title">' + escapeHtml(lesson.title) + '</span>' +
+    '<span class="topic-link-status" aria-hidden="true">' + (done ? '✓' : '') + '</span></button>';
+}
 function showLesson(number, scroll = true) {
   const lesson = lessons.find((item) => item.number === Number(number));
   if (!lesson || !lessonList) return;
@@ -216,7 +277,7 @@ const branches = [
   {title:"Экономика и рост",range:"14–15",numbers:[14,15]},
   {title:"Право и ответственность",range:"16",numbers:[16]}
 ];
-if (mapRoot) mapRoot.innerHTML = branches.map((branch) => '<section class="knowledge-branch"><div class="knowledge-branch-heading"><strong>' + branch.title + '</strong><span>' + branch.range + '</span></div><div class="knowledge-branch-items">' + branch.numbers.map((number) => lessons.find((lesson) => lesson.number === number)).filter(Boolean).map(lessonButton).join("") + "</div></section>").join("");
+if (mapRoot) mapRoot.innerHTML = branches.map((branch) => '<section class="knowledge-branch"><div class="knowledge-branch-heading"><strong>' + branch.title + '</strong><span class="branch-range">' + branch.range + '</span><span class="branch-progress" data-branch-progress="' + branch.numbers.join(",") + '">0/' + branch.numbers.length + '</span></div><div class="knowledge-branch-items">' + branch.numbers.map((number) => lessons.find((lesson) => lesson.number === number)).filter(Boolean).map(lessonButton).join("") + "</div></section>").join("");
 function renderGlossary(query = "") {
   if (!glossaryRoot) return;
   const q = normalizeSearch(query);
@@ -239,7 +300,88 @@ function renderSearchResults(query) {
 }
 globalSearch?.addEventListener("input", () => renderSearchResults(globalSearch.value));
 globalSearch?.addEventListener("keydown", (event) => { if (event.key === "Escape") { globalSearch.value = ""; renderSearchResults(""); globalSearch.blur(); } if (event.key === "Enter") searchResults?.querySelector("[data-open-lesson]")?.click(); });
+function renderProgress() {
+  const total = COURSE_LESSON_COUNT;
+  const completedCount = completedLessons.size;
+  const percent = Math.round((completedCount / total) * 100);
+  const percentNode = document.querySelector("#progress-percent");
+  const countNode = document.querySelector("#progress-count");
+  const fillNode = document.querySelector("#progress-fill");
+  const trackNode = document.querySelector("#progress-track");
+  const messageNode = document.querySelector("#progress-message");
+  const chipNode = document.querySelector("#progress-chip");
+  const continueLink = document.querySelector("#continue-learning");
+
+  if (percentNode) percentNode.textContent = percent + "%";
+  if (countNode) countNode.textContent = completedCount + " из " + total + " тем пройдено";
+  if (fillNode) fillNode.style.width = percent + "%";
+  if (trackNode) {
+    trackNode.setAttribute("aria-valuenow", String(percent));
+    trackNode.setAttribute("aria-valuetext", completedCount + " из " + total + " тем пройдено (" + percent + "%)");
+  }
+  if (chipNode) chipNode.textContent = completedCount + " / " + total + " пройдено";
+  if (messageNode) {
+    messageNode.textContent = progressStorageNotice || (completedCount === total
+      ? "Все темы курса отмечены как пройденные."
+      : "Прогресс сохраняется в этом браузере. Можно продолжить с первой непройденной темы.");
+  }
+  if (continueLink) {
+    const allDone = completedCount === total;
+    continueLink.textContent = allDone ? "Все темы пройдены" : "Продолжить обучение";
+    continueLink.setAttribute("aria-disabled", String(allDone));
+    continueLink.classList.toggle("is-disabled", allDone);
+  }
+
+  document.querySelectorAll(".topic-link[data-open-lesson]").forEach((button) => {
+    const number = Number(button.dataset.openLesson);
+    const done = completedLessons.has(number);
+    button.classList.toggle("is-completed", done);
+    button.setAttribute("aria-label", "Тема " + number + (done ? " пройдена" : " не пройдена"));
+    const status = button.querySelector(".topic-link-status");
+    if (status) status.textContent = done ? "✓" : "";
+  });
+
+  document.querySelectorAll("[data-branch-progress]").forEach((node) => {
+    const numbers = node.dataset.branchProgress.split(",").map(Number);
+    const count = numbers.filter((number) => completedLessons.has(number)).length;
+    node.textContent = count + "/" + numbers.length;
+    node.setAttribute("aria-label", count + " из " + numbers.length + " тем ветви пройдено");
+  });
+}
+
+function getNextLessonNumber() {
+  const next = lessons.find((lesson) => !completedLessons.has(Number(lesson.number)));
+  return next ? Number(next.number) : null;
+}
+
+document.querySelector("#continue-learning")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  const nextNumber = getNextLessonNumber();
+  if (nextNumber === null) return;
+  showLesson(nextNumber);
+});
+
+document.querySelector("#reset-progress")?.addEventListener("click", () => {
+  if (!window.confirm("Сбросить отметки о прохождении всех 16 тем? Это действие нельзя отменить.")) return;
+  completedLessons.clear();
+  saveProgress();
+  renderProgress();
+  const currentLesson = lessons.find((lesson) => lessonList?.querySelector("#" + lesson.id));
+  if (currentLesson) showLesson(currentLesson.number, false);
+});
+
 document.addEventListener("click", (event) => {
+  const completionToggle = event.target.closest("[data-toggle-completion]");
+  if (completionToggle) {
+    const number = Number(completionToggle.dataset.toggleCompletion);
+    if (completedLessons.has(number)) completedLessons.delete(number);
+    else completedLessons.add(number);
+    saveProgress();
+    renderProgress();
+    showLesson(number, false);
+    return;
+  }
+
   const target = event.target.closest("[data-open-lesson]");
   if (target) { showLesson(target.dataset.openLesson); if (searchResults) searchResults.hidden = true; if (globalSearch) globalSearch.value = ""; setMenuOpen(false); return; }
   const term = event.target.closest("[data-term-index]");
@@ -249,3 +391,4 @@ document.addEventListener("click", (event) => {
 termPopoverClose?.addEventListener("click", () => { termPopover.hidden = true; });
 document.addEventListener("keydown", (event) => { if (event.key === "Escape" && termPopover && !termPopover.hidden) termPopover.hidden = true; });
 showLesson(1,false);
+renderProgress();

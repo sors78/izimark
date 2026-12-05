@@ -87,7 +87,7 @@
             <p class="eyebrow">IZIMARK <span aria-hidden="true">/</span> ОБУЧЕНИЕ С НУЛЯ</p>
             <h1 id="page-title">Маркетинг,<br>реклама и продвижение</h1>
             <p class="hero-description">Последовательный учебный маршрут: от исследования рынка и понимания клиента до рекламы, аналитики и самостоятельной монетизации продукта.</p>
-            <a class="hero-link" href="#curriculum">Перейти к программе <span aria-hidden="true">↓</span></a>
+            <a class="hero-link" id="continue-learning" href="#curriculum">Продолжить обучение <span aria-hidden="true">→</span></a>
           </div>
           <div class="hero-aside" aria-hidden="true">
             <div class="orbit orbit-one"></div>
@@ -108,15 +108,20 @@
               <p class="eyebrow">ТВОЙ МАРШРУТ</p>
               <h2 id="progress-title">Программа и прогресс</h2>
             </div>
-            <span class="status-chip">Наполнение впереди</span>
+            <span class="status-chip" id="progress-chip">0 / 16 пройдено</span>
           </div>
-          <div class="progress-placeholder">
-            <div class="progress-placeholder-top">
-              <span>Общий прогресс обучения</span>
-              <span class="progress-dash" aria-hidden="true">—</span>
+          <div class="progress-panel">
+            <div class="progress-overview">
+              <span id="progress-count">0 из 16 тем пройдено</span>
+              <strong id="progress-percent">0%</strong>
             </div>
-            <div class="progress-track" aria-hidden="true"><span></span></div>
-            <p>Первая партия учебных материалов перенесена. Отметки прохождения будут добавлены на отдельном этапе.</p>
+            <div class="progress-track" id="progress-track" role="progressbar" aria-label="Общий прогресс обучения" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0 из 16 тем пройдено (0%)">
+              <span id="progress-fill"></span>
+            </div>
+            <div class="progress-actions">
+              <p id="progress-message">Прогресс сохраняется в этом браузере.</p>
+              <button class="reset-progress-button" id="reset-progress" type="button">Сбросить прогресс</button>
+            </div>
           </div>
           <div class="lesson-list" id="lesson-list" aria-live="polite"></div>
         </section>
@@ -167,7 +172,7 @@
 
         <footer class="page-footer">
           <span>IZIMARK</span>
-          <span>Учебный проект · Версия каркаса 0.1</span>
+          <span>Учебный проект · Локальный прогресс</span>
         </footer>
       </main>
     </div>

@@ -321,3 +321,27 @@ h1, h2, p { margin-top: 0; }
 .term-definition+.term-definition{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
 @media(max-width:760px){.topic-nav-wrap{margin-top:2px}.topic-nav{max-height:44vh}.global-search{width:min(42vw,190px);margin:0 0 0 auto}.global-search input{min-height:35px;padding:0 8px;font-size:10px}.topbar{gap:9px}.topbar-label{min-width:0;flex:0 1 auto}.topbar-subtitle{display:none}.knowledge-branch{padding:10px}.term-popover{right:12px;bottom:12px}}
 @media(max-width:390px){.global-search{width:135px}.topbar-eyebrow{max-width:145px;line-height:1.3}}
+
+/* Локальный прогресс прохождения */
+.progress-panel { margin-top: 19px; }
+.progress-overview { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #687064; font-size: 11px; font-weight: 650; }
+.progress-overview strong { color: #354128; font-size: 21px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.progress-track[role="progressbar"] { height: 9px; margin-top: 10px; }
+.progress-track[role="progressbar"] span { width: 0; transition: width .2s ease; }
+.progress-actions { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+.progress-actions p { margin: 0; color: #92988d; font-size: 10px; line-height: 1.5; }
+.reset-progress-button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid #e3e7dd; border-radius: 8px; background: #fff; color: #687064; font-size: 10px; font-weight: 650; cursor: pointer; }
+.reset-progress-button:hover { border-color: #c8d3b6; background: #f8faf4; }
+.hero-link.is-disabled { opacity: .58; cursor: default; }
+.lesson-completion-button { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; padding: 9px 12px; border: 1px solid #dfe6d4; border-radius: 9px; background: #f8faf4; color: #566443; font-size: 10px; font-weight: 750; cursor: pointer; }
+.lesson-completion-button:hover { border-color: #b7c98f; background: #f0f6e5; }
+.lesson-completion-button.is-completed { border-color: #cbd9b2; background: #edf4df; color: #4c642b; }
+.topic-link-status { display: inline-grid; width: 17px; height: 17px; flex: 0 0 17px; place-items: center; margin-left: auto; border: 1px solid rgba(200,237,91,.18); border-radius: 50%; color: #d7ef9d; font-size: 10px; font-weight: 800; }
+.topic-link.is-completed .topic-link-status { border-color: rgba(200,237,91,.35); background: rgba(200,237,91,.15); color: #d8f28f; }
+.knowledge-branch .topic-link-status { border-color: #e4e9dc; color: #718642; }
+.knowledge-branch .topic-link.is-completed .topic-link-status { border-color: #cbd9b2; background: #edf4df; color: #536d2e; }
+.branch-progress { padding: 2px 6px; border-radius: 6px; background: #edf2e4; color: #637747 !important; font-weight: 750; }
+@media (max-width: 760px) {
+  .progress-actions { align-items: flex-start; flex-direction: column; }
+  .reset-progress-button { align-self: flex-start; }
+}
