@@ -224,3 +224,39 @@ h1, h2, p { margin-top: 0; }
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Структурированное представление учебных тем */
+.lesson-list { display: grid; gap: 16px; margin-top: 23px; }
+.lesson-card {
+  overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-medium);
+  background: var(--surface); box-shadow: var(--shadow-soft); scroll-margin-top: 92px;
+}
+.lesson-card-header { padding: 21px 25px 17px; border-bottom: 1px solid var(--line); }
+.lesson-number { color: #87936f; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.lesson-card-header h3 { margin: 8px 0 0; font-size: 21px; line-height: 1.25; letter-spacing: -.035em; }
+.lesson-card-body { display: grid; gap: 19px; padding: 23px 25px 25px; }
+.lesson-block h4 { margin: 0 0 8px; color: #59634f; font-size: 11px; font-weight: 800; letter-spacing: .025em; }
+.lesson-block p, .lesson-block li, .term-item dd {
+  color: #687064; font-size: 12px; line-height: 1.75;
+}
+.lesson-block p { margin: 0; }
+.lesson-block ul, .lesson-steps { display: grid; gap: 8px; margin: 0; padding-left: 20px; }
+.lesson-steps { gap: 12px; }
+.lesson-steps li { padding-left: 3px; }
+.lesson-steps h5, .lesson-assignment h5 {
+  margin: 0 0 4px; color: #30382a; font-size: 12px; font-weight: 750;
+}
+.term-list { display: grid; gap: 10px; margin: 0; }
+.term-item { display: grid; grid-template-columns: minmax(135px, .34fr) 1fr; gap: 12px; }
+.term-item dt { color: #30382a; font-size: 11px; font-weight: 750; line-height: 1.65; }
+.term-item dd { margin: 0; }
+.lesson-assignment { padding: 16px; border-radius: 11px; background: #f7f9f2; }
+.lesson-assignment h5 { margin-top: 13px; }
+.lesson-block strong { color: #3d4734; font-weight: 750; }
+@media (max-width: 760px) {
+  .lesson-card-header { padding: 19px 19px 15px; }
+  .lesson-card-header h3 { font-size: 18px; }
+  .lesson-card-body { gap: 17px; padding: 19px; }
+  .term-item { grid-template-columns: 1fr; gap: 2px; }
+}
