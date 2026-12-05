@@ -2,11 +2,12 @@
 "use strict";
 
 const CACHE_PREFIX = "izimark-shell-";
-const CACHE_NAME = "izimark-shell-v1";
+const CACHE_NAME = "izimark-shell-v2";
 const PRECACHE_URLS = [
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./service-worker.js",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-192.png",
