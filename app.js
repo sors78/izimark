@@ -139,3 +139,26 @@ if (lessonList) {
   const count = document.querySelector(".progress-placeholder p");
   if (count) count.textContent = `Перенесено ${lessons.length} из 16 уроков. Отметки прохождения будут добавлены на отдельном этапе.`;
 }
+
+// Общие материалы исследования: отдельный справочный раздел.
+const resourcesRoot = document.querySelector("#resources-content");
+const resources = window.IZIMARK_RESOURCES;
+function formatResourceText(value) {
+  let html = escapeHtml(value ?? "");
+  html = html.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/(^|[ (])((?:https?:\\/\\/)[^\\s)]+)/g, (match, prefix, url) => prefix + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
+  return html.replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>").replace(/\\*(.+?)\\*/g, "<em>$1</em>");
+}
+function resourceCard(title, body) {
+  return '<article class="resource-card"><h3>' + escapeHtml(title) + '</h3>' + body + '</article>';
+}
+if (resourcesRoot && resources) {
+  const courses = resources.officialCourses.map(item => resourceCard(item.title, '<p>' + formatResourceText(item.text) + '</p>')).join("");
+  const weeks = '<ol class="resource-list">' + resources.learningSchedule.weeks.map(item => '<li>' + formatResourceText(item) + '</li>').join("") + '</ol><p><strong>Контрольные точки:</strong> ' + formatResourceText(resources.learningSchedule.checkpoints) + '</p>';
+  const templates = '<ul class="resource-list">' + resources.templates.map(item => '<li><strong>' + escapeHtml(item.title) + ':</strong> ' + formatResourceText(item.text) + '</li>').join("") + '</ul>';
+  const tools = resources.tools.map(group => '<div class="resource-subgroup"><h4>' + escapeHtml(group.category) + '</h4><p>' + formatResourceText(group.text) + '</p></div>').join("");
+  const cases = resources.caseNotes.map(item => resourceCard(item.title, '<p>' + formatResourceText(item.text) + '</p>')).join("");
+  const notes = resources.sourceNotes.map(item => resourceCard(item.title, '<p>' + formatResourceText(item.text) + '</p><p class="resource-date">Дата проверки нормативных сведений: ' + escapeHtml(resources.sourceDate) + '.</p>')).join("");
+  const notice = resourceCard('Примечание об актуальности', '<p>Сведения и политики приведены по исходному исследованию и отражают указанную в нём дату проверки. Перед практическим применением перепроверяйте правила платформ и действующее законодательство по официальным первоисточникам.</p>');
+  resourcesRoot.innerHTML = courses + resourceCard('Обучающий маршрут и материалы', weeks) + resourceCard('Чек-листы и шаблоны', templates) + resourceCard('Инструменты и AI-помощники', tools) + cases + notes + notice;
+}

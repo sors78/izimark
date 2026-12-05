@@ -260,3 +260,17 @@ h1, h2, p { margin-top: 0; }
   .lesson-card-body { gap: 17px; padding: 19px; }
   .term-item { grid-template-columns: 1fr; gap: 2px; }
 }
+
+
+/* Общие учебные материалы */
+.resources-section { margin-top: 44px; }
+.resources-content { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.resource-card { min-width: 0; padding: 22px; border: 1px solid var(--border, #deded8); border-radius: 18px; background: var(--surface, #fff); }
+.resource-card h3 { margin: 0 0 14px; font-size: 1.05rem; }
+.resource-card p { line-height: 1.65; }
+.resource-list { display: grid; gap: 10px; padding-left: 22px; line-height: 1.6; }
+.resource-subgroup + .resource-subgroup { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border, #deded8); }
+.resource-subgroup h4 { margin: 0 0 8px; }
+.resource-date { color: var(--muted, #777); font-size: .9rem; }
+.resource-card a { overflow-wrap: anywhere; }
+@media (max-width: 760px) { .resources-content { grid-template-columns: minmax(0, 1fr); } .resource-card { padding: 18px; } }
