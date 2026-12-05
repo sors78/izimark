@@ -1,0 +1,18 @@
+# Локальные и временные файлы
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.swo
+
+# Зависимости и кэш инструментов
+node_modules/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+
+# Локальные рабочие инструкции не публикуются вместе с сайтом
+PROMPTS/
+**/PROMPTS/
