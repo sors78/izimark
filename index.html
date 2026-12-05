@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="IZIMARK — учебный маршрут по маркетингу, рекламе и продвижению продуктов.">
+  <meta name="theme-color" content="#f4f5f2">
+  <title>IZIMARK — Маркетинг: учебный маршрут</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Основная навигация">
+      <a class="brand" href="#overview" aria-label="IZIMARK — на главную">
+        <span class="brand-mark" aria-hidden="true">IZ</span>
+        <span class="brand-copy">
+          <strong>IZIMARK</strong>
+          <span>MARKETING STUDY</span>
+        </span>
+      </a>
+
+      <div class="nav-caption">РАЗДЕЛЫ</div>
+      <nav class="primary-nav" aria-label="Разделы учебника">
+        <a class="nav-link is-active" href="#overview" aria-current="page">
+          <span class="nav-symbol" aria-hidden="true">⌂</span>
+          <span>Обзор</span>
+        </a>
+        <a class="nav-link" href="#curriculum">
+          <span class="nav-symbol nav-number" aria-hidden="true">01</span>
+          <span>Программа курса</span>
+        </a>
+        <a class="nav-link" href="#knowledge-map">
+          <span class="nav-symbol" aria-hidden="true">⌘</span>
+          <span>Карта знаний</span>
+        </a>
+        <a class="nav-link" href="#glossary">
+          <span class="nav-symbol" aria-hidden="true">Aa</span>
+          <span>Словарь</span>
+        </a>
+        <a class="nav-link" href="#materials">
+          <span class="nav-symbol" aria-hidden="true">↗</span>
+          <span>Материалы</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <span class="sidebar-status-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Учебная среда</strong>
+          <span>Подготовка проекта</span>
+        </div>
+      </div>
+    </aside>
+
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="Закрыть меню" hidden></button>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+        <div class="topbar-label">
+          <span class="topbar-eyebrow">ПЕРСОНАЛЬНЫЙ УЧЕБНЫЙ МАРШРУТ</span>
+          <span class="topbar-subtitle">Маркетинг / Реклама / Продвижение</span>
+        </div>
+        <span class="topbar-pill"><span aria-hidden="true"></span> Каркас проекта</span>
+      </header>
+
+      <main id="main-content" class="main-content">
+        <section class="hero" id="overview" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow">IZIMARK <span aria-hidden="true">/</span> ОБУЧЕНИЕ С НУЛЯ</p>
+            <h1 id="page-title">Маркетинг,<br>реклама и продвижение</h1>
+            <p class="hero-description">Последовательный учебный маршрут: от исследования рынка и понимания клиента до рекламы, аналитики и самостоятельной монетизации продукта.</p>
+            <a class="hero-link" href="#curriculum">Перейти к программе <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-aside" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core">IZ<span>—</span></div>
+            <span class="orbit-label orbit-label-top">RESEARCH</span>
+            <span class="orbit-label orbit-label-bottom">GROWTH</span>
+          </div>
+          <div class="hero-footer">
+            <span>ОТ ИДЕИ ДО РЕЗУЛЬТАТА</span>
+            <span>16 ТЕМАТИЧЕСКИХ БЛОКОВ</span>
+          </div>
+        </section>
+
+        <section class="progress-card" id="curriculum" aria-labelledby="progress-title">
+          <div class="section-heading-row">
+            <div>
+              <p class="eyebrow">ТВОЙ МАРШРУТ</p>
+              <h2 id="progress-title">Программа и прогресс</h2>
+            </div>
+            <span class="status-chip">Наполнение впереди</span>
+          </div>
+          <div class="progress-placeholder">
+            <div class="progress-placeholder-top">
+              <span>Общий прогресс обучения</span>
+              <span class="progress-dash" aria-hidden="true">—</span>
+            </div>
+            <div class="progress-track" aria-hidden="true"><span></span></div>
+            <p>Учебные темы и отметки прохождения появятся после переноса программы в приложение.</p>
+          </div>
+        </section>
+
+        <section class="section-grid" aria-label="Разделы учебного проекта">
+          <article class="module-card" id="knowledge-map">
+            <div class="module-card-top"><span class="module-index">01</span><span class="module-arrow" aria-hidden="true">↗</span></div>
+            <div>
+              <p class="eyebrow">СТРУКТУРА</p>
+              <h2>Карта знаний</h2>
+              <p>Связи между темами и логические ветви курса будут собраны здесь.</p>
+            </div>
+            <span class="module-state">Будет добавлено</span>
+          </article>
+
+          <article class="module-card" id="glossary">
+            <div class="module-card-top"><span class="module-index">02</span><span class="module-arrow" aria-hidden="true">Aa</span></div>
+            <div>
+              <p class="eyebrow">ТЕРМИНОЛОГИЯ</p>
+              <h2>Словарь</h2>
+              <p>Единый справочник терминов, определений и тем, в которых они встречаются.</p>
+            </div>
+            <span class="module-state">Будет добавлено</span>
+          </article>
+
+          <article class="module-card module-card-wide" id="materials">
+            <div class="module-card-top"><span class="module-index">03</span><span class="module-arrow" aria-hidden="true">↗</span></div>
+            <div>
+              <p class="eyebrow">ИСТОЧНИКИ И ИНСТРУМЕНТЫ</p>
+              <h2>Материалы курса</h2>
+              <p>Авторизованные курсы, шаблоны, инструменты, примеры и дополнительные источники из исследования.</p>
+            </div>
+            <span class="module-state">Будет добавлено</span>
+          </article>
+        </section>
+
+        <aside class="source-note" aria-label="Примечание об актуальности источников">
+          <span class="source-note-mark" aria-hidden="true">i</span>
+          <p>Исследование датировано 5 декабря 2026 года. Правила рекламных платформ, законодательство, цены, курсы и доступность инструментов необходимо проверять по официальным первоисточникам перед применением.</p>
+        </aside>
+
+        <footer class="page-footer">
+          <span>IZIMARK</span>
+          <span>Учебный проект · Версия каркаса 0.1</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
