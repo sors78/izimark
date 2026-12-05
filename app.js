@@ -134,9 +134,8 @@ function renderLesson(lesson) {
 }
 
 if (lessonList) {
-  lessonList.innerHTML = lessons.map(renderLesson).join("");
   const count = document.querySelector(".progress-placeholder p");
-  if (count) count.textContent = `Перенесено ${lessons.length} из 16 уроков. Отметки прохождения будут добавлены на отдельном этапе.`;
+  if (count) count.textContent = `Доступно ${lessons.length} тематических уроков. Выберите тему в меню или на карте знаний.`;
 }
 
 // Общие материалы исследования: отдельный справочный раздел.
