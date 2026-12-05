@@ -145,9 +145,9 @@ const resourcesRoot = document.querySelector("#resources-content");
 const resources = window.IZIMARK_RESOURCES;
 function formatResourceText(value) {
   let html = escapeHtml(value ?? "");
-  html = html.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
-  html = html.replace(/(^|[ (])((?:https?:\\/\\/)[^\\s)]+)/g, (match, prefix, url) => prefix + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
-  return html.replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>").replace(/\\*(.+?)\\*/g, "<em>$1</em>");
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/(^|[ (])((?:https?:\/\/)[^\s)]+)/g, (match, prefix, url) => prefix + '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + url + '</a>');
+  return html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
 }
 function resourceCard(title, body) {
   return '<article class="resource-card"><h3>' + escapeHtml(title) + '</h3>' + body + '</article>';
